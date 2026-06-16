@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cultural Psychology — Theme 3 Visual Study Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f1ea; --panel:#fbfaf6; --panel2:#eeebe2; --line:#dcd7c9;
+  --ink:#2c2c30; --mut:#7a7666;
+  --navy:#37425b; --slate:#5f7185; --slate-soft:#8b96a6;
+  --gold:#a98a55; --gold-soft:#c4ad7e;
+  --soft:#ecefe9; --soft2:#eceef2;
+  --green:#5d7d57; --green-bg:#e9efe4; --red:#a85a4b; --red-bg:#f1e7e2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;overflow:hidden}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#d2ccbd;border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+.app{display:flex;height:100vh}
+.sidebar{width:238px;flex:0 0 238px;background:linear-gradient(180deg,#eef0ea,#eae7de);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:24px 16px}
+.brand{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:25px;line-height:1.06;color:var(--navy)}
+.brand small{display:block;font-family:'DM Sans';font-weight:500;font-size:10.5px;letter-spacing:2px;color:var(--mut);margin-top:7px;text-transform:uppercase}
+.nav{margin-top:30px;display:flex;flex-direction:column;gap:6px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:none;color:var(--mut);font-family:'DM Sans';font-size:15px;font-weight:500;padding:12px 14px;border-radius:9px;cursor:pointer;text-align:left;border-left:3px solid transparent;transition:.18s}
+.nav button .ic{font-size:16px;width:18px;text-align:center}
+.nav button:hover{background:#e6e3d8;color:var(--ink)}
+.nav button.active{background:#e4e6df;color:var(--navy);border-left:3px solid var(--slate)}
+.side-foot{margin-top:auto;font-size:11.5px;color:#928d7c;line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
+.side-foot b{color:var(--gold)}
+.main{flex:1;overflow-y:auto;position:relative}
+.view{display:none;padding:34px 42px 70px;max-width:1180px;margin:0 auto;animation:fade .35s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1.title{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:700;color:var(--navy);line-height:1.05;margin:6px 0 4px}
+.lead{color:var(--mut);font-size:15.5px;max-width:780px;line-height:1.6;margin-top:8px}
+.rule{height:1px;background:linear-gradient(90deg,var(--slate-soft),transparent);margin:22px 0 26px;border:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.ocard{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;cursor:pointer;transition:.18s;position:relative;overflow:hidden}
+.ocard:hover{border-color:var(--slate);transform:translateY(-3px);box-shadow:0 12px 28px -16px rgba(55,66,91,.5)}
+.ocard .nimg{height:96px;border-radius:9px;background:#f4f5f1;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:13px;overflow:hidden}
+.ocard .nimg svg{width:100%;height:100%}
+.ocard .nnum{font-family:'Cormorant Garamond';font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.5px}
+.ocard h3{font-family:'Cormorant Garamond';font-size:20px;font-weight:600;color:var(--navy);line-height:1.13;margin:3px 0 6px}
+.ocard p{font-size:12.5px;color:var(--mut);line-height:1.5}
+.ocard .chip{position:absolute;top:13px;right:13px;font-size:9.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--slate);background:#eceef1;border:1px solid var(--line);padding:3px 8px;border-radius:20px}
+.sec-label{font-family:'Cormorant Garamond';font-size:23px;color:var(--navy);font-weight:600;margin:30px 0 14px;display:flex;align-items:center;gap:12px}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.lesson-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.lesson-counter{font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.5px}
+.navbtns{display:flex;gap:10px}
+.navbtns button{background:var(--panel);border:1px solid var(--line);color:var(--ink);font-family:'DM Sans';font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:9px;cursor:pointer;transition:.16s}
+.navbtns button:hover:not(:disabled){border-color:var(--slate);color:var(--slate)}
+.navbtns button:disabled{opacity:.35;cursor:not-allowed}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;margin-bottom:6px}
+.chips .lchip{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);color:var(--mut);font-size:12px;font-weight:600;padding:7px 12px;border-radius:20px;cursor:pointer;white-space:nowrap;transition:.15s}
+.chips .lchip:hover{color:var(--ink)}
+.chips .lchip.active{background:#e6e8e2;border-color:var(--slate);color:var(--navy)}
+.stage{display:grid;grid-template-columns:62% 38%;gap:22px;align-items:stretch}
+.diagram-wrap{background:linear-gradient(160deg,#eef1ec,#eef0f3);border:1px solid var(--line);border-radius:15px;padding:16px;display:flex;flex-direction:column}
+.diagram-wrap .dtitle{font-family:'Cormorant Garamond';font-size:19px;color:var(--navy);font-weight:600;margin:2px 4px 8px;display:flex;align-items:center;gap:8px}
+.diagram-wrap svg{width:100%;height:auto;flex:1}
+.side{display:flex;flex-direction:column;gap:16px}
+.bullets{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px}
+.bullets h4{font-family:'Cormorant Garamond';font-size:19px;color:var(--navy);font-weight:600;margin-bottom:12px}
+.bullets ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.bullets li{display:flex;gap:11px;font-size:14px;line-height:1.5;color:#45433c}
+.bullets li .dot{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#e7e9e3;border:1px solid var(--slate-soft);color:var(--slate);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.bullets li b{color:var(--navy)}
+.hook{background:#f4efe4;border:1px solid var(--gold-soft);border-radius:13px;padding:17px 18px}
+.hook .ht{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;display:flex;align-items:center;gap:7px}
+.hook p{margin-top:9px;font-family:'Cormorant Garamond';font-size:18px;font-style:italic;line-height:1.4;color:var(--ink)}
+.fc-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.fc-bar .filters{display:flex;gap:7px;flex-wrap:wrap}
+.fc-bar .filters button{background:var(--panel);border:1px solid var(--line);color:var(--mut);font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:20px;cursor:pointer;transition:.15s}
+.fc-bar .filters button.active{background:#e6e8e2;border-color:var(--slate);color:var(--navy)}
+.fc-bar .tools{margin-left:auto;display:flex;gap:8px}
+.fc-bar .tools button{background:var(--slate);border:none;color:#fff;font-size:13px;font-weight:600;padding:9px 16px;border-radius:9px;cursor:pointer}
+.fc-bar .tools button.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.fc-count{font-size:12.5px;color:var(--mut);margin-bottom:14px}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:16px}
+.flip{perspective:1400px;height:190px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:13px;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;justify-content:center}
+.face.front{background:var(--panel)}
+.face.back{background:#f3f4f1;transform:rotateY(180deg);border-color:var(--slate-soft)}
+.face .ftag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+.face.front .q{font-family:'Cormorant Garamond';font-size:21px;font-weight:600;line-height:1.2;color:var(--navy)}
+.face.back .a{font-size:13.5px;line-height:1.55;color:#403e37}
+.face.back .a b{color:var(--navy)}
+.face .hint{position:absolute;bottom:12px;right:16px;font-size:10.5px;color:#a39e8e}
+.mcq-head{display:flex;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.score{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.score b{color:var(--slate);font-family:'Cormorant Garamond';font-size:18px}
+.mcq-head .tools button{background:var(--panel);border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:600;padding:9px 15px;border-radius:9px;cursor:pointer}
+.q-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:22px;margin-bottom:18px}
+.q-card .qh{display:flex;gap:12px;margin-bottom:15px}
+.q-card .qn{flex:0 0 auto;font-family:'Cormorant Garamond';font-size:15px;font-weight:700;color:#fff;background:var(--slate);width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.q-card .qt{font-size:16px;font-weight:600;line-height:1.4;color:var(--navy);padding-top:3px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;background:#f6f6f1;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;font-size:14px;line-height:1.4;color:#45433c;transition:.14s}
+.opt:hover{border-color:var(--slate-soft)}
+.opt .ol{flex:0 0 auto;width:22px;height:22px;border-radius:6px;border:1px solid var(--slate-soft);color:var(--slate);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.opt.correct{background:var(--green-bg);border-color:var(--green);color:#2f4329}
+.opt.correct .ol{background:var(--green);border-color:var(--green);color:#fff}
+.opt.wrong{background:var(--red-bg);border-color:var(--red);color:#5a2a20}
+.opt.wrong .ol{background:var(--red);border-color:var(--red);color:#fff}
+.opt.locked{cursor:default}
+.opt.locked:hover{border-color:var(--line)}
+.explain{margin-top:13px;border-left:3px solid var(--slate-soft);background:#eef0f1;border-radius:0 9px 9px 0;padding:12px 15px;font-size:13.5px;line-height:1.55;color:#474539;display:none}
+.explain.show{display:block;animation:fade .3s}
+.explain b{color:var(--navy)}
+.explain .verdict{font-weight:700}
+.verdict.ok{color:var(--green)}.verdict.no{color:var(--red)}
+@media(max-width:880px){.sidebar{display:none}.stage{grid-template-columns:1fr}.view{padding:24px 18px 60px}h1.title{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">Cultural Psychology<small>Theme 3 · Multicultural World II</small></div>
+    <nav class="nav" id="nav">
+      <button data-view="overview" class="active"><span class="ic">▦</span> Overview</button>
+      <button data-view="lessons"><span class="ic">❧</span> Lessons</button>
+      <button data-view="flashcards"><span class="ic">⚎</span> Flashcards</button>
+      <button data-view="mcq"><span class="ic">✓</span> MCQ</button>
+    </nav>
+    <div class="side-foot">Built for <b>Sezen</b><br>Erasmus University Rotterdam<br>Sources: Zhou et al. 2008 · De Leersnyder et al. 2022 · Hofhuis et al. 2024</div>
+  </aside>
+  <main class="main">
+    <section id="overview" class="view active"></section>
+    <section id="lessons" class="view"></section>
+    <section id="flashcards" class="view"></section>
+    <section id="mcq" class="view"></section>
+  </main>
+</div>
+<script>
+const C={navy:'#37425b',slate:'#5f7185',slateSoft:'#9aa3b2',gold:'#a98a55',ink:'#2c2c30',mut:'#7a7666',
+  line:'#cdc7b7',panel:'#ffffff',soft:'#eef1ec',soft2:'#eceef2',green:'#5d7d57',red:'#a85a4b'};
+function svg(inner,vb){return '<svg viewBox="'+(vb||'0 0 840 470')+'" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">'+
+  '<defs><marker id="arr" markerWidth="11" markerHeight="11" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="'+C.slate+'"/></marker>'+
+  '<marker id="arrg" markerWidth="11" markerHeight="11" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="'+C.green+'"/></marker>'+
+  '<marker id="arrr" markerWidth="11" markerHeight="11" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="'+C.red+'"/></marker>'+
+  '<marker id="arrgo" markerWidth="11" markerHeight="11" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="'+C.gold+'"/></marker></defs>'+inner+'</svg>';}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function T(x,y,s,o){o=o||{};return '<text x="'+x+'" y="'+y+'" fill="'+(o.fill||C.ink)+'" font-size="'+(o.size||15)+'" font-family="'+(o.font||'DM Sans, sans-serif')+'" text-anchor="'+(o.anchor||'start')+'"'+(o.weight?' font-weight="'+o.weight+'"':'')+(o.style?' font-style="'+o.style+'"':'')+(o.ls?' letter-spacing="'+o.ls+'"':'')+'>'+esc(s)+'</text>';}
+function R(x,y,w,h,o){o=o||{};return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(o.rx==null?11:o.rx)+'" fill="'+(o.fill||C.panel)+'" stroke="'+(o.stroke||C.slateSoft)+'" stroke-width="'+(o.sw||1.4)+'"'+(o.dash?' stroke-dasharray="'+o.dash+'"':'')+(o.op?' opacity="'+o.op+'"':'')+'/>';}
+function LN(x1,y1,x2,y2,o){o=o||{};return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(o.stroke||C.slate)+'" stroke-width="'+(o.sw||1.5)+'"'+(o.dash?' stroke-dasharray="'+o.dash+'"':'')+(o.marker?' marker-end="url(#'+o.marker+')"':'')+'/>';}
+function CIR(cx,cy,r,o){o=o||{};return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(o.fill||'none')+'" stroke="'+(o.stroke||C.slateSoft)+'" stroke-width="'+(o.sw||1.4)+'"'+(o.dash?' stroke-dasharray="'+o.dash+'"':'')+(o.op?' opacity="'+o.op+'"':'')+'/>';}
+function PATH(d,o){o=o||{};return '<path d="'+d+'" fill="'+(o.fill||'none')+'" stroke="'+(o.stroke||C.slate)+'" stroke-width="'+(o.sw||1.5)+'"'+(o.dash?' stroke-dasharray="'+o.dash+'"':'')+(o.marker?' marker-end="url(#'+o.marker+')"':'')+(o.op?' opacity="'+o.op+'"':'')+'/>';}
+function boxC(x,y,w,h,lines,o){o=o||{};var s=R(x,y,w,h,o);var n=lines.length;var lh=o.lh||17;var cy=y+h/2-(n-1)*lh/2+5;lines.forEach(function(ln){s+=T(x+w/2,cy,ln.t,{anchor:'middle',size:ln.size||14,fill:ln.fill||C.ink,weight:ln.weight,style:ln.style,font:ln.font});cy+=lh;});return s;}
+function pill(x,y,w,h,txt,o){o=o||{};return R(x,y,w,h,{rx:h/2,fill:o.fill||'#eceef1',stroke:o.stroke||C.slateSoft,sw:o.sw})+T(x+w/2,y+h/2+5,txt,{anchor:'middle',size:o.size||13,fill:o.tfill||C.navy,weight:o.weight||600});}
+const lessons=[];
+function addLesson(o){lessons.push(o);}
+
+/* L1 — Zhou aim & shift */
+addLesson({num:1,topic:'Zhou et al. 2008',title:'Aim & From Clinic to Classroom',
+svg:(function(){var g='';
+g+=T(420,38,'Two ways of seeing the struggling student',{anchor:'middle',size:13.5,fill:C.navy,weight:600,font:'Cormorant Garamond, serif'});
+g+=R(70,70,330,150,{stroke:C.red,fill:'#f5ece8'});
+g+=T(235,100,'OLD VIEW (pre-1980s)',{anchor:'middle',size:13,fill:C.red,weight:700});
+g+=T(235,126,'culture shock = an illness',{anchor:'middle',size:11.5,fill:C.ink});
+g+=T(235,146,'clinical / medical model',{anchor:'middle',size:11,fill:C.mut});
+g+=T(235,170,'student = passive patient',{anchor:'middle',size:11,fill:C.mut});
+g+=R(440,70,330,150,{stroke:C.green,fill:'#eaf0e6'});
+g+=T(605,100,'NEW VIEW',{anchor:'middle',size:13,fill:C.green,weight:700});
+g+=T(605,126,'sojourning = a learning experience',{anchor:'middle',size:11,fill:C.ink});
+g+=T(605,146,'social / educational model',{anchor:'middle',size:11,fill:C.mut});
+g+=T(605,170,'student = active learner',{anchor:'middle',size:11,fill:C.mut});
+g+=LN(405,145,435,145,{marker:'arrg'});
+g+=R(95,250,700,170,{stroke:C.line});
+g+=T(120,278,'Aim of the paper (a review):',{size:12.5,weight:700,fill:C.navy});
+g+=T(120,302,'\u2022 Context: 1M+ students study abroad; \u201Cstudent sojourners\u201D are the best-researched travellers.',{size:11.5,fill:C.ink});
+g+=T(120,324,'\u2022 Problem: they juggle unfamiliar social + educational systems on top of normal student stress.',{size:11.5,fill:C.ink});
+g+=T(120,346,'\u2022 Objective: trace, evaluate and EXTEND theories of culture shock\u2026',{size:11.5,fill:C.ink});
+g+=T(140,368,'\u2026into one integrative framework: the ABC model + \u201Cculture synergy.\u201D',{size:11.5,fill:C.navy,weight:700});
+g+=T(120,400,'Student sojourner = a student living temporarily in a host culture to study, then returning home.',{size:11,fill:C.mut,style:'italic'});
+return svg(g);})(),
+bullets:[
+['1','<b>Aim</b>: review, evaluate and extend theories of culture shock for international students.'],
+['2','<b>Context</b>: over a million study abroad; student sojourners are the most-studied cultural travellers.'],
+['3','<b>Problem</b>: they face unfamiliar social + academic systems plus ordinary student stress.'],
+['4','The field shifted from a <b>clinical/medical</b> model (illness) to a <b>learning</b> model (active learner).'],
+['5','<b>Objective</b>: integrate everything into the ABC framework and \u201Cculture synergy.\u201D']
+],
+hook:'We stopped treating the overwhelmed exchange student as a patient to be cured and started seeing them as a learner picking up new skills.'});
+
+/* L2 — traditional theories & stages */
+addLesson({num:2,topic:'Zhou et al. 2008',title:'Traditional Theories & Stages',
+svg:(function(){var g='';
+g+=T(220,40,'The stage model (U-curve)',{anchor:'middle',size:13,fill:C.navy,weight:600,font:'Cormorant Garamond, serif'});
+g+=LN(70,85,70,250,{stroke:C.slateSoft,sw:1.2});g+=LN(70,250,400,250,{stroke:C.slateSoft,sw:1.2});
+g+=PATH('M90,110 C150,100 175,110 210,200 C240,265 300,265 340,180 C360,140 380,135 400,132',{stroke:C.navy,sw:2.4});
+g+=CIR(120,106,4,{fill:C.gold,stroke:C.gold});g+=T(120,235,'honeymoon',{anchor:'middle',size:10,fill:C.mut});
+g+=CIR(270,255,4,{fill:C.red,stroke:C.red});g+=T(270,130,'crisis',{anchor:'middle',size:10,fill:C.mut});
+g+=CIR(395,132,4,{fill:C.green,stroke:C.green});g+=T(380,235,'recovery',{anchor:'middle',size:10,fill:C.mut});
+g+=T(220,278,'Oberg (1960): surprise, anxiety, loss',{anchor:'middle',size:10.5,fill:C.mut});
+g+=LN(430,80,430,290,{stroke:C.line,sw:1,dash:'3 5'});
+g+=T(620,40,'Table 1 \u2014 8 traditional explanations',{anchor:'middle',size:12,fill:C.navy,weight:600,font:'Cormorant Garamond, serif'});
+var ex=['Grief & bereavement (loss)','Locus of control','Selective migration (\u201Cfitness\u201D)','Expectations (expectancy\u2013value)','Negative life-events','Social support (buffer)','Value difference','Social skills & culture learning'];
+ex.forEach(function(e,i){var y=66+i*27;g+=T(470,y,'\u2022 '+e,{size:10.8,fill:i===7?C.navy:C.ink,weight:i===7?700:400});});
+g+=T(470,260,'\u2191 the bridge to modern theory',{size:10,fill:C.gold,style:'italic'});
+g+=R(95,300,700,118,{stroke:C.line});
+g+=T(120,326,'Two old umbrella explanations of migration\u2192problems:',{size:12,weight:700,fill:C.navy});
+g+=T(120,350,'\u2022 Predisposing factors \u2014 who migrates and why (personality, control, expectations).',{size:11.5,fill:C.ink});
+g+=T(120,372,'\u2022 Impact of migration \u2014 life events, lost support networks, value clashes.',{size:11.5,fill:C.ink});
+g+=T(120,400,'Tone: clinical and negative \u2014 contact treated as almost needing medical treatment.',{size:11,fill:C.mut,style:'italic'});
+return svg(g);})(),
+bullets:[
+['1','<b>Culture shock</b> (Oberg, 1960) = disorientation on entering a new culture.'],
+['2','<b>Stages</b>: the U-curve \u2014 honeymoon \u2192 crisis (culture shock) \u2192 recovery.'],
+['3','Early theory was <b>clinical and negative</b>, shaped by migration/mental-health research.'],
+['4','Two umbrella explanations: <b>predisposing factors</b> and the <b>impact of migration</b>.'],
+['5','Table 1\u2019s eight explanations end with <b>social skills & culture learning</b> \u2014 the bridge to modern theory.']
+],
+hook:'The old toolkit listed eight ways migration could hurt you and drew a U-shaped mood curve \u2014 but it forgot you could simply learn your way through.'});
+
+/* L3 — ABC framework + 3 theories */
+addLesson({num:3,topic:'Zhou et al. 2008',title:'The ABC Framework: Three Theories',
+svg:(function(){var g='';
+g+=T(420,36,'Three contemporary theories, one per channel',{anchor:'middle',size:13.5,fill:C.navy,weight:600,font:'Cormorant Garamond, serif'});
+var col=[['A','AFFECT','Stress & Coping','change is a stressful','life event \u2192 cope','fix: stress management',C.gold],
+['B','BEHAVIOUR','Culture Learning','interaction is a learned','skill \u2192 acquire it','fix: social-skills training',C.slate],
+['C','COGNITION','Social Identification','contact reshapes identity','& in-group/out-group','fix: perspective-taking',C.navy]];
+col.forEach(function(c,i){var x=60+i*258;
+g+=R(x,66,238,300,{stroke:c[6],sw:1.6});
+g+=CIR(x+40,106,22,{stroke:c[6],sw:2,fill:'#fff'});g+=T(x+40,113,c[0],{anchor:'middle',size:20,fill:c[6],weight:700,font:'Cormorant Garamond, serif'});
+g+=T(x+75,100,c[1],{size:12,fill:C.mut,weight:700});
+g+=T(x+18,150,c[2],{size:14,fill:C.navy,weight:700});
+g+=T(x+18,182,c[3],{size:11.5,fill:C.ink});
+g+=T(x+18,202,c[4],{size:11.5,fill:C.ink});
+g+=R(x+16,236,206,40,{rx:8,stroke:C.line,fill:'#f3f3ee'});
+g+=T(x+119,261,c[5],{anchor:'middle',size:11,fill:c[6],weight:600});
+g+=T(x+18,310,'theoretical roots:',{size:10,fill:C.mut});
+g+=T(x+18,330,[ 'Lazarus & Folkman','Argyle; Furnham & Bochner','Tajfel; Berry (acculturation)'][i],{size:10.5,fill:C.ink});
+});
+g+=T(420,398,'Adaptation = Affect + Behaviour + Cognition, interacting \u2014 the active learner responds on all three.',{anchor:'middle',size:11.5,fill:C.gold,style:'italic'});
+return svg(g);})(),
+bullets:[
+['1','Modern theory frames \u201Cshock\u201D as contact-induced stress + skill deficits that can be managed.'],
+['2','<b>Stress & coping</b> = the <b>Affect</b> (A) channel \u2014 cope with a stressful life event.'],
+['3','<b>Culture learning</b> = the <b>Behaviour</b> (B) channel \u2014 learn missing social skills.'],
+['4','<b>Social identification</b> = the <b>Cognition</b> (C) channel \u2014 identity & in-group/out-group (Tajfel; Berry).'],
+['5','The three together form the <b>ABC framework</b> of adaptation.']
+],
+hook:'Three theories, three letters: A for how you feel, B for what you can do, C for who you think you are. Adaptation needs all three.'});
+
+/* L4 — implications for adaptation */
+addLesson({num:4,topic:'Zhou et al. 2008',title:'Implications for Adaptation (ABC Applied)',
+svg:(function(){var g='';
+g+=T(225,42,'Behaviour: Bochner\u2019s 3 friendship networks',{anchor:'middle',size:12,fill:C.navy,weight:600,font:'Cormorant Garamond, serif'});
+g+=CIR(120,120,38,{stroke:C.slate});g+=T(120,116,'mono',{anchor:'middle',size:10,fill:C.navy,weight:700});g+=T(120,132,'co-nationals',{anchor:'middle',size:8.5,fill:C.mut});
+g+=CIR(225,120,38,{stroke:C.green,sw:2});g+=T(225,116,'bi',{anchor:'middle',size:10,fill:C.navy,weight:700});g+=T(225,132,'host',{anchor:'middle',size:8.5,fill:C.mut});
+g+=CIR(330,120,38,{stroke:C.gold});g+=T(330,116,'multi',{anchor:'middle',size:10,fill:C.navy,weight:700});g+=T(330,132,'other intl',{anchor:'middle',size:8.5,fill:C.mut});
+g+=T(225,180,'function: preserve home \u2022 LEARN skills \u2022 support',{anchor:'middle',size:10,fill:C.mut});
+g+=T(225,200,'host (bi-cultural) contact \u2192 best adjustment',{anchor:'middle',size:10.5,fill:C.green,weight:600});
+g+=LN(420,70,420,360,{stroke:C.line,sw:1,dash:'3 5'});
+g+=T(620,60,'Affective & Cognitive',{anchor:'middle',size:12,fill:C.navy,weight:600,font:'Cormorant Garamond, serif'});
+g+=boxC(470,80,300,52,[{t:'AFFECT: social support \u2192 well-being,',size:10.8,fill:C.ink},{t:'less homesickness (quality > quantity)',size:10.8,fill:C.mut}],{stroke:C.gold});
+g+=boxC(470,144,300,64,[{t:'COGNITION: inter-group perceptions,',size:10.8,fill:C.ink},{t:'stereotypes (contact can worsen them!),',size:10.8,fill:C.mut},{t:'\u201Cculture of learning\u201D clashes',size:10.8,fill:C.mut}],{stroke:C.navy});
+g+=boxC(470,220,300,46,[{t:'\u2192 fix: CULTURE SYNERGY',size:11.5,fill:C.green,weight:700},{t:'teachers & students adapt to each other',size:10.5,fill:C.mut}],{stroke:C.green});
+g+=R(95,300,700,118,{stroke:C.line});
+g+=T(120,326,'Considerations (open problems):',{size:12,weight:700,fill:C.navy});
+g+=T(120,350,'\u2022 ABC components are interwoven \u2014 hard to separate experimentally.',{size:11.5,fill:C.ink});
+g+=T(120,372,'\u2022 Link between psychological well-being and sociocultural/pedagogical adaptation is unclear.',{size:11.5,fill:C.ink});
+g+=T(120,394,'\u2022 The cognitive aspect is not yet well integrated with the whole acculturation process.',{size:11.5,fill:C.ink});
+return svg(g);})(),
+bullets:[
+['1','<b>Social/behavioural</b>: Bochner\u2019s three networks \u2014 mono (co-national), bi (host), multi (other international).'],
+['2','High-quality <b>host-national contact</b> predicts the best academic and social adjustment.'],
+['3','<b>Affective</b>: social support boosts well-being and eases homesickness \u2014 quality over quantity.'],
+['4','<b>Cognitive</b>: watch stereotypes (contact can worsen them) and \u201Cculture-of-learning\u201D clashes \u2192 use culture synergy.'],
+['5','<b>Considerations</b>: ABC parts are interwoven; the well-being\u2013competence link is still unclear.']
+],
+hook:'Make a host-country friend (B), lean on real support (A), and don\u2019t let contact harden stereotypes (C) \u2014 then have teachers meet you halfway.'});
+
+/* L5 — holistic view */
+addLesson({num:5,topic:'Zhou et al. 2008',title:'Holistic View: Culture Synergy & the Process',
+svg:(function(){var g='';
+g+=T(420,36,'One integrative acculturation process (ABC)',{anchor:'middle',size:13,fill:C.navy,weight:600,font:'Cormorant Garamond, serif'});
+g+=boxC(60,150,150,70,[{t:'cross-cultural',size:11,fill:C.ink},{t:'transition',size:11,fill:C.ink},{t:'(life change)',size:10,fill:C.mut}],{stroke:C.slate});
+g+=LN(212,185,250,185,{marker:'arr'});
+g+=boxC(252,150,150,70,[{t:'stress +',size:11,fill:C.ink},{t:'skill deficits',size:11,fill:C.ink}],{stroke:C.slate});
+g+=LN(404,185,442,185,{marker:'arr'});
+g+=boxC(444,150,160,70,[{t:'coping +',size:11,fill:C.ink},{t:'skill acquisition',size:11,fill:C.ink}],{stroke:C.slate});
+g+=LN(606,185,644,185,{marker:'arr'});
+g+=boxC(646,142,140,86,[{t:'A B C',size:13,fill:C.navy,weight:700},{t:'responses \u2192',size:10.5,fill:C.ink},{t:'psychological +',size:10,fill:C.mut},{t:'sociocultural',size:10,fill:C.mut}],{stroke:C.green});
+g+=boxC(160,255,230,56,[{t:'PERSON',size:11,fill:C.navy,weight:700},{t:'personality, language, identity, values',size:10,fill:C.mut}],{stroke:C.gold});
+g+=boxC(450,255,230,56,[{t:'SITUATION',size:11,fill:C.navy,weight:700},{t:'contact, cultural distance, support',size:10,fill:C.mut}],{stroke:C.gold});
+g+=LN(275,255,310,228,{stroke:C.slateSoft,sw:1,dash:'3 3'});g+=LN(565,255,560,228,{stroke:C.slateSoft,sw:1,dash:'3 3'});
+g+=R(95,330,700,90,{stroke:C.line});
+g+=T(120,356,'Culture synergy:',{size:12,weight:700,fill:C.navy});
+g+=T(255,356,'mutual, reciprocal adaptation by hosts AND sojourners \u2014 not one-sided assimilation.',{size:11.5,fill:C.ink});
+g+=T(120,382,'The ABC model is comprehensive, longitudinal, dynamic, systemic and pragmatic \u2014',{size:11.5,fill:C.mut});
+g+=T(120,402,'and yields large-scale interventions (preparation, training, even self-help).',{size:11.5,fill:C.mut});
+return svg(g);})(),
+bullets:[
+['1','<b>Final conclusion</b>: pedagogical adaptation is a subset of the culture shock all travellers face.'],
+['2','The <b>ABC model</b> is comprehensive, longitudinal, dynamic, systemic and pragmatic.'],
+['3','<b>Holistic view</b>: one process \u2014 transition \u2192 stress/skill-deficits \u2192 coping/skill-acquisition \u2192 ABC responses \u2192 outcomes.'],
+['4','Shaped by the <b>person</b> (personality, language, identity) and the <b>situation</b> (contact, distance, support).'],
+['5','<b>Culture synergy</b>: hosts and sojourners adapt to each other \u2014 the goal for institutions.']
+],
+hook:'Zoom out and it\u2019s one machine: a life change creates stress and skill gaps, you cope and learn, and feelings, skills and identity all adapt \u2014 best when both sides meet halfway.'});
+
+/* L6 — De Leersnyder aim */
+addLesson({num:6,topic:'De Leersnyder 2022',title:'Aim: Fix the System, Not the Student',
+svg:(function(){var g='';
+g+=T(420,40,'Where should we look to explain the costs?',{anchor:'middle',size:13.5,fill:C.navy,weight:600,font:'Cormorant Garamond, serif'});
+g+=R(70,70,330,160,{stroke:C.line,fill:'#f4f4ef'});
+g+=T(235,98,'OLD FOCUS',{anchor:'middle',size:12.5,fill:C.mut,weight:700});
+g+=T(235,124,'the international STUDENT',{anchor:'middle',size:12,fill:C.ink});
+g+=T(235,146,'\u201Chow should they cope/adjust?\u201D',{anchor:'middle',size:11,fill:C.mut});
+g+=T(235,172,'open-mindedness, empathy,',{anchor:'middle',size:10.5,fill:C.mut});
+g+=T(235,190,'self-efficacy of the individual',{anchor:'middle',size:10.5,fill:C.mut});
+g+=R(440,70,330,160,{stroke:C.green,sw:1.6});
+g+=T(605,98,'THIS STUDY\u2019S FOCUS',{anchor:'middle',size:12.5,fill:C.green,weight:700});
+g+=T(605,124,'the CONTEXT (the classroom)',{anchor:'middle',size:12,fill:C.ink});
+g+=T(605,146,'\u201Chow does the climate shape',{anchor:'middle',size:11,fill:C.mut});
+g+=T(605,164,'outcomes for everyone?\u201D',{anchor:'middle',size:11,fill:C.mut});
+g+=T(605,190,'\u201Cfix the system, not the student\u201D',{anchor:'middle',size:11,fill:C.green,weight:600});
+g+=R(95,260,700,158,{stroke:C.line});
+g+=T(120,286,'Aim: test a CONTEXTUAL model of the international classroom.',{size:12,weight:700,fill:C.navy});
+g+=T(120,312,'International classrooms can boost learning BUT carry psychological costs:',{size:11.5,fill:C.ink});
+g+=T(140,334,'\u2022 lower sense of inclusion   \u2022 lower psychological safety  (both crucial for learning)',{size:11.5,fill:C.ink});
+g+=T(120,362,'Proposed mechanism: cultural misunderstandings.',{size:11.5,fill:C.navy,weight:700});
+g+=T(120,388,'Key question: can the diversity approach (multicultural vs colourblind) switch the costs on/off?',{size:11.5,fill:C.mut});
+return svg(g);})(),
+bullets:[
+['1','International classrooms boost learning but carry <b>psychological costs</b>.'],
+['2','The costs: lower <b>sense of inclusion</b> and lower <b>psychological safety</b>.'],
+['3','Proposed mechanism: <b>cultural misunderstandings</b>.'],
+['4','Key question: does the classroom\u2019s <b>diversity approach</b> turn the costs on or off?'],
+['5','The big shift: study the <b>context</b>, not just \u201Cfix the student.\u201D']
+],
+hook:'Instead of asking why some international students struggle, ask what the room is doing to them \u2014 and whether the teacher\u2019s stance on diversity changes the answer.'});
+
+/* L7 — multicultural vs colourblind */
+addLesson({num:7,topic:'De Leersnyder 2022',title:'Multicultural vs Colourblind Approaches',
+svg:(function(){var g='';
+g+=R(60,66,340,300,{stroke:C.green,sw:1.6});
+g+=T(230,96,'MULTICULTURAL',{anchor:'middle',size:15,fill:C.green,weight:700});
+g+=T(230,122,'acknowledge & VALUE differences',{anchor:'middle',size:11.5,fill:C.ink});
+g+=T(230,142,'differences = a resource/strength',{anchor:'middle',size:11.5,fill:C.ink});
+g+=CIR(180,200,26,{stroke:C.slate});g+=CIR(230,200,26,{stroke:C.gold});g+=CIR(280,200,26,{stroke:C.navy});
+g+=T(230,250,'identities recognised & affirmed',{anchor:'middle',size:11,fill:C.mut});
+g+=T(230,290,'\u2713 BUFFERS misunderstandings',{anchor:'middle',size:12,fill:C.green,weight:700});
+g+=T(230,316,'talk about differences, surface bias,',{anchor:'middle',size:10.5,fill:C.mut});
+g+=T(230,334,'treat prior schooling as an asset',{anchor:'middle',size:10.5,fill:C.mut});
+g+=R(440,66,340,300,{stroke:C.red,sw:1.6});
+g+=T(610,96,'COLOURBLIND',{anchor:'middle',size:15,fill:C.red,weight:700});
+g+=T(610,122,'ignore / downplay differences',{anchor:'middle',size:11.5,fill:C.ink});
+g+=T(610,142,'\u201Cneutrality\u201D, individualism, uniqueness',{anchor:'middle',size:11.5,fill:C.ink});
+g+=CIR(560,200,26,{stroke:C.slateSoft,dash:'3 3'});g+=CIR(610,200,26,{stroke:C.slateSoft,dash:'3 3'});g+=CIR(660,200,26,{stroke:C.slateSoft,dash:'3 3'});
+g+=T(610,250,'group identities overlooked',{anchor:'middle',size:11,fill:C.mut});
+g+=T(610,290,'\u2717 does NOT buffer',{anchor:'middle',size:12,fill:C.red,weight:700});
+g+=T(610,316,'well-intentioned, but diversity-blind',{anchor:'middle',size:10.5,fill:C.mut});
+g+=T(610,334,'settings fare worse than diversity-aware',{anchor:'middle',size:10.5,fill:C.mut});
+g+=T(420,398,'Note: the two are INDEPENDENT (r \u2248 0) \u2014 not opposite ends of one scale.',{anchor:'middle',size:11.5,fill:C.gold,style:'italic'});
+return svg(g);})(),
+bullets:[
+['1','<b>Multicultural approach</b>: acknowledge and value cultural differences as a resource.'],
+['2','It is expected to <b>buffer</b> cultural misunderstandings (talk openly, surface bias, value prior schooling).'],
+['3','<b>Colourblind approach</b>: ignore group categories for \u201Cneutrality\u201D and individualism.'],
+['4','It is expected <b>not</b> to buffer \u2014 diversity-blind settings fare worse.'],
+['5','The two approaches are <b>independent</b> (correlation \u2248 0), not opposites.']
+],
+hook:'\u201CI see and value your culture\u201D (multicultural) defuses friction; \u201CI don\u2019t see culture at all\u201D (colourblind) leaves it simmering.'});
+
+/* L8 — model & hypotheses */
+addLesson({num:8,topic:'De Leersnyder 2022',title:'The Contextual Model & Hypotheses',
+svg:(function(){var g='';
+g+=T(420,38,'The moderated-mediation model',{anchor:'middle',size:13.5,fill:C.navy,weight:600,font:'Cormorant Garamond, serif'});
+g+=boxC(70,150,180,60,[{t:'International',size:12,fill:C.navy,weight:700},{t:'(vs mononational)',size:10.5,fill:C.mut},{t:'classroom',size:10.5,fill:C.mut}],{stroke:C.slate});
+g+=boxC(330,90,200,56,[{t:'Cultural',size:12,fill:C.navy,weight:700},{t:'misunderstandings',size:11,fill:C.ink}],{stroke:C.red});
+g+=boxC(610,150,170,60,[{t:'Inclusion +',size:11.5,fill:C.navy,weight:700},{t:'Psychological',size:11,fill:C.ink},{t:'safety',size:11,fill:C.ink}],{stroke:C.green});
+g+=PATH('M250,165 C300,140 320,128 332,122',{marker:'arrr'});g+=T(285,128,'H1 +',{size:10,fill:C.red});
+g+=PATH('M530,122 C560,128 585,140 612,162',{marker:'arrr'});g+=T(585,128,'\u2212',{size:11,fill:C.red});
+g+=LN(252,182,608,182,{marker:'arr',dash:'5 4'});g+=T(430,175,'H2: mediated by misunderstandings',{anchor:'middle',size:10,fill:C.mut});
+g+=boxC(280,238,300,46,[{t:'Perceived MULTICULTURAL approach',size:11,fill:C.green,weight:700},{t:'(H3/H4: buffers the H1 path)',size:10,fill:C.mut}],{stroke:C.green});
+g+=PATH('M430,238 L432,150',{marker:'arrg',dash:'4 4'});
+g+=R(95,305,700,113,{stroke:C.line});
+g+=T(120,330,'H1: international \u2192 more cultural misunderstandings.',{size:11.5,fill:C.ink});
+g+=T(120,352,'H2: misunderstandings mediate \u2192 lower inclusion & psychological safety.',{size:11.5,fill:C.ink});
+g+=T(120,374,'H3: a multicultural approach buffers the link; colourblindness does not.',{size:11.5,fill:C.ink});
+g+=T(120,396,'H4: moderated mediation \u2014 multiculturalism removes the negative indirect effects.',{size:11.5,fill:C.navy,weight:700});
+return svg(g);})(),
+bullets:[
+['1','<b>H1</b>: international classrooms \u2192 more cultural misunderstandings.'],
+['2','<b>H2</b>: misunderstandings <b>mediate</b> the link to lower inclusion and psychological safety.'],
+['3','<b>H3</b>: a perceived <b>multicultural</b> approach buffers that link; colourblindness does not.'],
+['4','<b>H4</b>: <b>moderated mediation</b> \u2014 multiculturalism removes the negative indirect effects.'],
+['5','The model treats the diversity approach as a <b>\u201Cdial\u201D</b> on the whole chain.']
+],
+hook:'The model is a chain (classroom \u2192 misunderstandings \u2192 harm) with a dial on it: turn up \u201Cmulticultural\u201D and the chain goes slack.'});
+
+/* L9 — method */
+addLesson({num:9,topic:'De Leersnyder 2022',title:'Method: A Natural Experiment',
+svg:(function(){var g='';
+g+=T(420,40,'Same program, two language variants',{anchor:'middle',size:13.5,fill:C.navy,weight:600,font:'Cormorant Garamond, serif'});
+g+=boxC(120,72,250,86,[{t:'MONONATIONAL variant',size:12,fill:C.navy,weight:700},{t:'Dutch-taught \u2022 n = 98',size:11,fill:C.ink},{t:'Dutch students only',size:10.5,fill:C.mut}],{stroke:C.slate});
+g+=boxC(470,72,250,86,[{t:'INTERNATIONAL variant',size:12,fill:C.navy,weight:700},{t:'English-taught \u2022 n = 262',size:11,fill:C.ink},{t:'Dutch + international students',size:10.5,fill:C.mut}],{stroke:C.green});
+g+=T(420,180,'SAME content, structure \u2014 even the same lecturers',{anchor:'middle',size:11.5,fill:C.gold,weight:600});
+g+=T(420,200,'360 first-year psychology students reflect on a 6-month tutorial',{anchor:'middle',size:11,fill:C.mut});
+g+=R(95,225,700,193,{stroke:C.line});
+g+=T(120,250,'Measures (short, 7-point Likert):',{size:12,weight:700,fill:C.navy});
+g+=T(120,274,'\u2022 Cultural misunderstandings \u2014 2 items (study-culture + social).',{size:11.3,fill:C.ink});
+g+=T(120,295,'\u2022 Sense of inclusion \u2014 2 items: authenticity + belonging.',{size:11.3,fill:C.ink});
+g+=T(120,316,'\u2022 Psychological safety \u2014 1 item, reverse-coded (\u201Cdidn\u2019t dare ask for explanation\u201D).',{size:11.3,fill:C.ink});
+g+=T(120,337,'\u2022 Diversity approach \u2014 single items for multiculturalism & colourblindness.',{size:11.3,fill:C.ink});
+g+=T(120,365,'Analysis: PROCESS macro (mediation + moderated mediation), 5,000 bootstraps.',{size:11.3,fill:C.mut});
+g+=T(120,392,'Why strong: classroom type varies while content & teachers are held constant.',{size:11,fill:C.green,style:'italic'});
+return svg(g);})(),
+bullets:[
+['1','A natural quasi-experiment: the <b>same</b> Dutch psychology program in two variants.'],
+['2','<b>Mononational</b> (Dutch, n=98) vs <b>international</b> (English, n=262) \u2014 same content, structure, even lecturers.'],
+['3','360 freshmen reflected on a 6-month small-group tutorial (7-point Likert).'],
+['4','Measures: cultural misunderstandings, sense of inclusion (authenticity+belonging), psychological safety, diversity approach.'],
+['5','Analysed with the <b>PROCESS macro</b> (mediation & moderated mediation, 5,000 bootstraps).']
+],
+hook:'Because the two classes were identical except for who was in them, any difference points cleanly at the international make-up \u2014 a rare clean comparison.'});
+
+/* L10 — main findings */
+addLesson({num:10,topic:'De Leersnyder 2022',title:'Main Findings: Misunderstandings & the Buffer',
+svg:(function(){var g='';
+g+=T(420,38,'The chain held \u2014 and the dial worked',{anchor:'middle',size:13.5,fill:C.navy,weight:600,font:'Cormorant Garamond, serif'});
+g+=boxC(60,80,150,52,[{t:'International',size:11,fill:C.navy,weight:700},{t:'classroom',size:10.5,fill:C.ink}],{stroke:C.slate});
+g+=LN(212,106,300,106,{marker:'arrr'});g+=T(256,96,'+.45',{anchor:'middle',size:10.5,fill:C.red,weight:700});
+g+=boxC(302,80,180,52,[{t:'Cultural',size:11,fill:C.navy,weight:700},{t:'misunderstandings',size:10.5,fill:C.ink}],{stroke:C.red});
+g+=LN(484,95,575,80,{marker:'arrr'});g+=T(540,78,'\u2212.15',{size:10,fill:C.red});
+g+=LN(484,118,575,140,{marker:'arrr'});g+=T(540,142,'\u2212.50',{size:10,fill:C.red});
+g+=boxC(577,58,200,42,[{t:'\u2193 Sense of inclusion',size:10.8,fill:C.navy}],{stroke:C.line});
+g+=boxC(577,120,200,42,[{t:'\u2193 Psychological safety',size:10.8,fill:C.navy}],{stroke:C.line});
+g+=R(95,180,330,160,{stroke:C.green,sw:1.5});
+g+=T(260,206,'Buffer (H3/H4): multiculturalism',{anchor:'middle',size:11.5,fill:C.green,weight:700});
+g+=T(260,234,'LOW multicultural \u2192 big gap',{anchor:'middle',size:11,fill:C.ink});
+g+=T(260,252,'(intl had +.84 more misund.)',{anchor:'middle',size:10.5,fill:C.mut});
+g+=T(260,284,'HIGH multicultural \u2192 NO gap',{anchor:'middle',size:11,fill:C.green,weight:600});
+g+=T(260,302,'(b \u2248 \u2212.18, n.s.)',{anchor:'middle',size:10.5,fill:C.mut});
+g+=R(445,180,350,160,{stroke:C.line});
+g+=T(620,206,'Colourblindness',{anchor:'middle',size:11.5,fill:C.red,weight:700});
+g+=T(620,238,'did NOT moderate anything',{anchor:'middle',size:11,fill:C.ink});
+g+=T(620,266,'the costs remained fully',{anchor:'middle',size:11,fill:C.mut});
+g+=T(620,284,'in place',{anchor:'middle',size:11,fill:C.mut});
+g+=T(420,372,'Indirect (mediated) effects significant for both outcomes \u2192 H1, H2, H4 supported.',{anchor:'middle',size:11.5,fill:C.gold,style:'italic'});
+return svg(g);})(),
+bullets:[
+['1','International \u2192 more misunderstandings (b\u2248.45) \u2192 lower inclusion (\u2212.15) and safety (\u2212.50).'],
+['2','The mediated (indirect) effects were significant \u2014 supporting <b>H1 and H2</b>.'],
+['3','A <b>multicultural</b> climate buffered it: low \u2192 big gap (+.84); high \u2192 no gap.'],
+['4','<b>Colourblindness did not moderate</b> \u2014 the costs stayed in place.'],
+['5','Moderated mediation confirmed <b>H4</b>: multiculturalism removes the harm; colourblindness doesn\u2019t.']
+],
+hook:'Turn the multicultural dial up and the international classroom\u2019s penalty drops to zero; the colourblind dial does nothing at all.'});
+
+/* L11 — implications */
+addLesson({num:11,topic:'De Leersnyder 2022',title:'Implications: Educational & Policy',
+svg:(function(){var g='';
+g+=boxC(220,60,400,52,[{t:'Costs are CONTEXT-dependent, not a \u201Cnatural law\u201D',size:12.5,fill:C.navy,weight:700},{t:'\u2192 fix the context, not just the student',size:11,fill:C.green}],{stroke:C.green});
+g+=R(60,135,340,200,{stroke:C.line});
+g+=T(230,162,'EDUCATIONAL implications',{anchor:'middle',size:12.5,fill:C.navy,weight:700});
+g+=T(80,190,'\u2022 Value students\u2019 socio-cultural',{size:11,fill:C.ink});g+=T(95,208,'backgrounds as RESOURCES, not deficits.',{size:11,fill:C.ink});
+g+=T(80,232,'\u2022 Reconsider colourblindness',{size:11,fill:C.ink});g+=T(95,250,'(still common in education).',{size:11,fill:C.mut});
+g+=T(80,274,'\u2022 Embody multiculturalism at every level:',{size:11,fill:C.ink});g+=T(95,292,'lecturers, students, comms, curriculum.',{size:11,fill:C.mut});
+g+=T(80,316,'\u2022 Tutors strongly shape the perceived climate.',{size:11,fill:C.ink});
+g+=R(440,135,340,200,{stroke:C.line});
+g+=T(610,162,'POLICY recommendations',{anchor:'middle',size:12.5,fill:C.navy,weight:700});
+g+=T(460,190,'\u2022 Build a \u201Cwelcoming climate.\u201D',{size:11,fill:C.ink});
+g+=T(460,216,'\u2022 TRAIN tutors/lecturers in an',{size:11,fill:C.ink});g+=T(475,234,'effective, non-stereotyping',{size:11,fill:C.mut});g+=T(475,252,'multicultural approach.',{size:11,fill:C.mut});
+g+=T(460,278,'\u2022 Allocate time & resources for it.',{size:11,fill:C.ink});
+g+=T(460,304,'\u2022 Align a consistent multicultural',{size:11,fill:C.ink});g+=T(475,322,'message across all institutional layers.',{size:11,fill:C.mut});
+g+=T(420,372,'Most teacher-training is still deficit-/colourblind-oriented \u2014 that needs to change.',{anchor:'middle',size:11.5,fill:C.gold,style:'italic'});
+return svg(g);})(),
+bullets:[
+['1','The costs are <b>context-dependent</b> \u2014 fixable by design, not a fixed fact.'],
+['2','<b>Educational</b>: treat students\u2019 backgrounds as resources; reconsider colourblindness.'],
+['3','Embody multiculturalism <b>consistently</b> \u2014 lecturers, students, communication, curriculum.'],
+['4','<b>Policy</b>: build a welcoming climate and <b>train tutors</b> in non-stereotyping multiculturalism.'],
+['5','Tutors act as agents of the institution and shape the climate students perceive.']
+],
+hook:'The actionable message: don\u2019t toughen up the students \u2014 train the teachers and make \u201Cwe value difference\u201D the consistent message everywhere.'});
+
+/* L12 — Hofhuis aim & design */
+addLesson({num:12,topic:'Hofhuis 2024',title:'Aim & the Longitudinal Design',
+svg:(function(){var g='';
+g+=T(420,40,'Does the international classroom GROW intercultural competence?',{anchor:'middle',size:13,fill:C.navy,weight:600,font:'Cormorant Garamond, serif'});
+g+=LN(120,150,720,150,{stroke:C.slateSoft,sw:1.4});
+['T1','T2','T3'].forEach(function(w,i){var x=140+i*290;g+=CIR(x,150,9,{fill:C.gold,stroke:C.gold});g+=T(x,128,w,{anchor:'middle',size:13,fill:C.navy,weight:700});});
+g+=T(140,178,'start (October)',{anchor:'middle',size:10.5,fill:C.mut});
+g+=T(430,178,'end of semester 1 (Feb)',{anchor:'middle',size:10.5,fill:C.mut});
+g+=T(720,178,'end of semester 2 (June)',{anchor:'middle',size:10.5,fill:C.mut});
+g+=T(285,140,'semester 1',{anchor:'middle',size:9.5,fill:C.slate});g+=T(575,140,'semester 2',{anchor:'middle',size:9.5,fill:C.slate});
+g+=R(95,215,700,200,{stroke:C.line});
+g+=T(120,242,'Three-wave longitudinal study \u2014 three questions:',{size:12,weight:700,fill:C.navy});
+g+=T(120,268,'1.  How does multicultural personality (MPQ) DEVELOP across the year?',{size:11.5,fill:C.ink});
+g+=T(120,290,'2.  How does it relate to OUTCOMES \u2014 stress, life satisfaction, academic performance?',{size:11.5,fill:C.ink});
+g+=T(120,312,'3.  WHO benefits \u2014 local vs international students, with vs without prior experience?',{size:11.5,fill:C.ink});
+g+=T(120,344,'Novelty: tracks growth over THREE time points (most studies use just pre/post).',{size:11,fill:C.gold,style:'italic'});
+g+=T(120,372,'\u201CInternationalization at home\u201D: local students meet diversity without going abroad.',{size:11,fill:C.mut});
+return svg(g);})(),
+bullets:[
+['1','<b>Aim</b>: track how multicultural personality develops over a year of international study.'],
+['2','Three waves: <b>T1</b> (Oct), <b>T2</b> (end of semester 1), <b>T3</b> (end of semester 2).'],
+['3','Asks how it <b>develops</b>, how it links to <b>outcomes</b>, and <b>who benefits</b>.'],
+['4','Novelty: <b>three</b> time points (most prior work used only pre/post).'],
+['5','Concerns <b>internationalization at home</b> \u2014 diversity without going abroad.']
+],
+hook:'Most studies snap two photos (before/after). This one films three frames across a year to actually watch personality move.'});
+
+/* L13 — MPQ traits */
+addLesson({num:13,topic:'Hofhuis 2024',title:'Multicultural Personality: The 5 MPQ Traits',
+svg:(function(){var g='';
+g+=T(420,38,'The Multicultural Personality Questionnaire (MPQ)',{anchor:'middle',size:13,fill:C.navy,weight:600,font:'Cormorant Garamond, serif'});
+g+=T(420,58,'predicts intercultural effectiveness better than the Big Five',{anchor:'middle',size:10.5,fill:C.mut});
+var tr=[['CE','Cultural Empathy','empathise with people from another culture'],
+['OP','Openmindedness','open, unprejudiced attitude to differences'],
+['SI','Social Initiative','actively approach social situations'],
+['ES','Emotional Stability','stay calm under novel / stressful conditions'],
+['FX','Flexibility','switch behavioural strategy when things change']];
+tr.forEach(function(d,i){var y=82+i*60;g+=R(70,y,40,40,{rx:9,stroke:C.slate});g+=T(90,y+27,d[0],{anchor:'middle',size:17,fill:C.navy,weight:700,font:'Cormorant Garamond, serif'});g+=T(128,y+18,d[1],{size:13.5,fill:C.navy,weight:600});g+=T(128,y+37,d[2],{size:11,fill:C.mut});});
+g+=R(470,82,320,170,{stroke:C.gold,sw:1.5});
+g+=T(630,108,'Why \u201Cmulticultural\u201D, not Big Five?',{anchor:'middle',size:11.5,fill:C.navy,weight:700});
+g+=T(488,134,'Domain-specific traits predict intercultural',{size:11,fill:C.ink});
+g+=T(488,152,'effectiveness better than general ones',{size:11,fill:C.ink});
+g+=T(488,170,'(Wilson et al. meta-analysis).',{size:11,fill:C.mut});
+g+=T(488,200,'Anchored in organizational &',{size:11,fill:C.ink});
+g+=T(488,218,'cross-cultural psychology;',{size:11,fill:C.ink});
+g+=T(488,236,'a robust intercultural-competence tool.',{size:11,fill:C.mut});
+g+=T(630,300,'Mnemonic: \u201CCOSEF\u201D \u2014 CE \u00B7 OP \u00B7 SI \u00B7 ES \u00B7 FX',{anchor:'middle',size:11.5,fill:C.gold,weight:600});
+return svg(g);})(),
+bullets:[
+['1','The <b>MPQ</b> measures five traits predicting intercultural effectiveness (better than the Big Five).'],
+['2','<b>Cultural Empathy</b> \u2014 understand others\u2019 feelings; <b>Openmindedness</b> \u2014 unprejudiced attitude.'],
+['3','<b>Social Initiative</b> \u2014 actively approach others; <b>Emotional Stability</b> \u2014 stay calm under stress.'],
+['4','<b>Flexibility</b> \u2014 switch strategy when situations change.'],
+['5','Mnemonic: <b>CE \u00B7 OP \u00B7 SI \u00B7 ES \u00B7 FX</b>.']
+],
+hook:'Think of five intercultural \u201Cmuscles\u201D: empathy, openness, initiative, calm, and flexibility \u2014 the kit for thriving among people unlike you.'});
+
+/* L14 — RQ & methods */
+addLesson({num:14,topic:'Hofhuis 2024',title:'Research Questions & Methods',
+svg:(function(){var g='';
+g+=T(225,40,'Research questions',{anchor:'middle',size:12.5,fill:C.navy,weight:600,font:'Cormorant Garamond, serif'});
+var rq=[['RQ1','how do the 5 MPQ traits develop T1\u2192T2\u2192T3?'],['RQ2','how do they relate to stress, life satisfaction, GPA?'],['RQ3','do local vs international & prior-experience differ?']];
+rq.forEach(function(r,i){var y=64+i*64;g+=R(60,y,330,52,{rx:9,stroke:C.line,fill:'#f3f3ee'});g+=T(78,y+22,r[0],{size:12,fill:C.navy,weight:700});g+=T(78,y+40,r[1],{size:10.5,fill:C.mut});});
+g+=T(225,280,'Framed as questions (not strong hypotheses):',{anchor:'middle',size:10.5,fill:C.mut});
+g+=T(225,300,'maturity-stability \u2192 those starting LOW have more room to grow',{anchor:'middle',size:10.5,fill:C.gold,style:'italic'});
+g+=LN(420,60,420,330,{stroke:C.line,sw:1,dash:'3 5'});
+g+=T(620,40,'Methods',{anchor:'middle',size:12.5,fill:C.navy,weight:600,font:'Cormorant Garamond, serif'});
+g+=T(450,72,'\u2022 3-wave longitudinal (Oct / Feb / June)',{size:11,fill:C.ink});
+g+=T(450,98,'\u2022 n = 425; English-language SS&H bachelor, NL',{size:11,fill:C.ink});
+g+=T(450,124,'\u2022 71 nationalities; 198 local (47%) vs 227 intl (53%)',{size:11,fill:C.ink});
+g+=T(450,150,'\u2022 44 (10%) with prior international experience',{size:11,fill:C.ink});
+g+=T(450,182,'Measures:',{size:11.5,fill:C.navy,weight:700});
+g+=T(450,206,'\u2022 MPQ-SF (40 items, 5 traits)',{size:11,fill:C.ink});
+g+=T(450,228,'\u2022 Perceived Stress Scale; Satisfaction With Life',{size:11,fill:C.ink});
+g+=T(450,250,'\u2022 cultural background; prior experience; GPA',{size:11,fill:C.ink});
+g+=T(450,282,'Analysis: latent difference scores; FIML for',{size:11,fill:C.mut});
+g+=T(450,300,'missing data (growth-curve models didn\u2019t fit).',{size:11,fill:C.mut});
+return svg(g);})(),
+bullets:[
+['1','<b>RQ1</b> development T1\u2192T2\u2192T3; <b>RQ2</b> links to stress, life satisfaction, GPA; <b>RQ3</b> who differs.'],
+['2','Framed as <b>questions</b>, guided by the <b>maturity-stability principle</b> (low starters grow more).'],
+['3','<b>3-wave longitudinal</b>, n=425, English-language bachelor at a Dutch university, 71 nationalities.'],
+['4','198 <b>local</b> vs 227 <b>international</b>; 44 with prior international experience.'],
+['5','Measures: MPQ-SF, Perceived Stress Scale, SWLS, background, GPA; analysed with latent difference scores + FIML.']
+],
+hook:'Three honest questions \u2014 does it grow, does it help, and for whom \u2014 tested by tracking 425 students three times in a year.'});
+
+/* L15 — findings per RQ */
+addLesson({num:15,topic:'Hofhuis 2024',title:'Main Findings per Question',
+svg:(function(){var g='';
+g+=boxC(60,64,230,120,[{t:'RQ1 \u2014 Development',size:12,fill:C.navy,weight:700},{t:'little average change, but',size:10.5,fill:C.ink},{t:'real individual growth',size:10.5,fill:C.ink},{t:'mostly in semester 1;',size:10.5,fill:C.mut},{t:'low starters grow most',size:10.5,fill:C.mut},{t:'(ceiling effects in sem 2)',size:10.5,fill:C.mut}],{stroke:C.slate});
+g+=boxC(305,64,230,120,[{t:'RQ2 \u2014 Outcomes',size:12,fill:C.navy,weight:700},{t:'ES buffers early stress',size:10.5,fill:C.ink},{t:'CE + SI \u2192 better grades',size:10.5,fill:C.green},{t:'(GPA)',size:10,fill:C.mut},{t:'NO trait predicts life',size:10.5,fill:C.ink},{t:'satisfaction',size:10.5,fill:C.mut}],{stroke:C.gold});
+g+=boxC(550,64,230,120,[{t:'RQ3 \u2014 Who benefits',size:12,fill:C.navy,weight:700},{t:'no main effects, BUT:',size:10.5,fill:C.ink},{t:'LOCAL students with NO',size:10.5,fill:C.green,weight:700},{t:'prior experience grew',size:10.5,fill:C.green},{t:'most in OP & SI',size:10.5,fill:C.green},{t:'\u2014 they \u201Ccatch up\u201D',size:10.5,fill:C.mut}],{stroke:C.green});
+g+=R(95,210,700,160,{stroke:C.line});
+g+=T(120,236,'Reading the development result:',{size:12,weight:700,fill:C.navy});
+g+=T(120,260,'\u2022 Big change in semester 1 \u2192 small change in semester 2 (for all five traits) = ceiling effects.',{size:11.3,fill:C.ink});
+g+=T(120,282,'\u2022 Maturity-stability: students who START high (e.g. Flexibility) improve less.',{size:11.3,fill:C.ink});
+g+=T(120,310,'The headline (RQ3):',{size:12,weight:700,fill:C.green});
+g+=T(120,332,'the international classroom benefits home-country students who have NEVER been abroad most \u2014',{size:11.3,fill:C.ink});
+g+=T(120,352,'international students (already experienced) show little change.',{size:11.3,fill:C.mut});
+return svg(g);})(),
+bullets:[
+['1','<b>RQ1</b>: little average change but real individual growth \u2014 mostly semester 1; low starters gain most (ceiling effects later).'],
+['2','<b>RQ2</b>: <b>Emotional Stability</b> buffers early stress; later, Cultural Empathy helps too.'],
+['3','<b>RQ2</b>: <b>Cultural Empathy + Social Initiative</b> predict better grades (GPA).'],
+['4','<b>RQ2</b>: no MPQ trait predicts <b>life satisfaction</b> \u2014 effective \u2260 happy.'],
+['5','<b>RQ3</b>: <b>local students with no prior experience</b> grew most (Openmindedness, Social Initiative) \u2014 they catch up.']
+],
+hook:'Growth is real but front-loaded and mostly for beginners; the surprise winners are stay-at-home locals \u2014 the international class lets them catch up.'});
+
+/* L16 — limitations & conclusion */
+addLesson({num:16,topic:'Hofhuis 2024',title:'Limitations & Conclusion',
+svg:(function(){var g='';
+g+=R(60,66,340,250,{stroke:C.line});
+g+=T(230,94,'LIMITATIONS',{anchor:'middle',size:12.5,fill:C.navy,weight:700});
+g+=T(80,124,'\u2022 Heavy reliance on self-report',{size:11,fill:C.ink});g+=T(95,142,'(add other-ratings / situational tests).',{size:10.5,fill:C.mut});
+g+=T(80,168,'\u2022 Only two broad groups (local/intl) \u2014',{size:11,fill:C.ink});g+=T(95,186,'no specific nationalities or local heritage.',{size:10.5,fill:C.mut});
+g+=T(80,212,'\u2022 Attrition at T2/T3 (handled with FIML).',{size:11,fill:C.ink});
+g+=T(80,238,'\u2022 Ceiling effects; one-year window.',{size:11,fill:C.ink});
+g+=T(80,264,'\u2022 Correlational design.',{size:11,fill:C.ink});
+g+=R(440,66,340,250,{stroke:C.green,sw:1.5});
+g+=T(610,94,'CONCLUSION',{anchor:'middle',size:12.5,fill:C.green,weight:700});
+g+=T(460,124,'MPQ traits can be dynamic \u2014 and,',{size:11,fill:C.ink});
+g+=T(460,142,'under the right conditions, the',{size:11,fill:C.ink});
+g+=T(460,160,'international classroom helps grow them.',{size:11,fill:C.ink});
+g+=T(460,190,'Biggest beneficiaries: local students',{size:11,fill:C.navy,weight:700});
+g+=T(460,208,'who have not previously lived abroad.',{size:11,fill:C.navy,weight:700});
+g+=T(460,238,'\u2192 Invest in internationalization AT HOME,',{size:11,fill:C.ink});
+g+=T(460,256,'and account for students\u2019 prior',{size:11,fill:C.mut});
+g+=T(460,274,'experiences when designing learning.',{size:11,fill:C.mut});
+g+=T(420,360,'\u201CWho benefits?\u201D \u2014 not only the visitors, but the hosts who never left.',{anchor:'middle',size:12.5,fill:C.gold,style:'italic',font:'Cormorant Garamond, serif'});
+return svg(g);})(),
+bullets:[
+['1','<b>Limitations</b>: self-report; only local/international groups; attrition (FIML); ceiling effects; correlational.'],
+['2','A one-year window may miss changes that need longer to appear.'],
+['3','<b>Conclusion</b>: multicultural personality is dynamic and the international classroom can grow it.'],
+['4','The biggest beneficiaries are <b>local students who never lived abroad</b>.'],
+['5','<b>Implication</b>: invest in internationalization at home; account for students\u2019 prior experience.']
+],
+hook:'The takeaway doubles as a policy nudge: a good international classroom quietly upgrades the locals who never had the chance to go abroad.'});
+
+/* ===================== FLASHCARDS ===================== */
+const cards=[
+{t:'Zhou et al. 2008',q:'Aim of Zhou et al. (2008)',a:'A <b>review</b> that traces, evaluates and extends theories of culture shock for student sojourners, integrating them into the <b>ABC framework</b> + culture synergy.'},
+{t:'Zhou et al. 2008',q:'Student sojourner',a:'A student who lives <b>temporarily</b> in a host culture to study, then intends to return home; the best-researched group of cultural travellers.'},
+{t:'Zhou et al. 2008',q:'Old vs new view of culture shock',a:'Old: a quasi-<b>illness</b> (clinical model, passive patient). New: a <b>learning experience</b> (social/educational model, active learner).'},
+{t:'Zhou et al. 2008',q:'The U-curve (stages)',a:'The stage model of adjustment: <b>honeymoon \u2192 crisis (culture shock) \u2192 recovery</b> (Oberg, 1960).'},
+{t:'Zhou et al. 2008',q:'Traditional explanations (examples)',a:'Eight clinical/social ones, e.g. grief & bereavement, locus of control, selective migration, expectations, negative life-events, social support, value difference, social skills & culture learning.'},
+{t:'Zhou et al. 2008',q:'The ABC framework',a:'Adaptation has three interacting components: <b>Affect</b> (feelings), <b>Behaviour</b> (skills/actions), <b>Cognition</b> (thoughts/identity).'},
+{t:'Zhou et al. 2008',q:'Culture learning theory',a:'The <b>Behaviour</b> (B) view: interaction is a learned skill; \u201Cshock\u201D signals missing culture-specific skills. Intervention: <b>social-skills training</b> (Argyle; Furnham & Bochner).'},
+{t:'Zhou et al. 2008',q:'Stress & coping theory',a:'The <b>Affect</b> (A) view: cross-cultural change is a stressful life event needing coping & resilience (Lazarus & Folkman). Intervention: <b>stress management</b>.'},
+{t:'Zhou et al. 2008',q:'Social identification theory',a:'The <b>Cognition</b> (C) view: contact reshapes identity & in-group/out-group perceptions (acculturation + Tajfel\u2019s social identity theory). Intervention: perspective-taking.'},
+{t:'Zhou et al. 2008',q:'Bochner\u2019s three friendship networks',a:'<b>Monocultural</b> (co-nationals \u2014 preserve home), <b>bicultural</b> (host \u2014 learn skills; best for adjustment), <b>multicultural</b> (other internationals \u2014 support).'},
+{t:'Zhou et al. 2008',q:'Affective adaptation',a:'Social support (from hosts and co-nationals) boosts well-being and eases homesickness \u2014 <b>quality matters more than quantity</b>.'},
+{t:'Zhou et al. 2008',q:'Cognitive adaptation',a:'Concerns inter-group perceptions/stereotypes \u2014 more contact can sometimes <b>worsen</b> stereotypes \u2014 and \u201Cculture-of-learning\u201D clashes between teachers and students.'},
+{t:'Zhou et al. 2008',q:'Culture synergy',a:'<b>Mutual, reciprocal adaptation</b> by hosts and sojourners (e.g. teachers and students adapting to each other), rather than one-sided assimilation.'},
+{t:'Zhou et al. 2008',q:'Considerations (open problems)',a:'ABC components are interwoven and hard to separate; the well-being\u2013competence link is unclear; cognition is not yet well integrated.'},
+{t:'Zhou et al. 2008',q:'Holistic view',a:'One integrative acculturation process: transition \u2192 stress/skill-deficits \u2192 coping/skill-acquisition \u2192 ABC responses \u2192 psychological & sociocultural outcomes, shaped by person & situation.'},
+{t:'De Leersnyder 2022',q:'Aim of De Leersnyder et al. (2022)',a:'Test a <b>contextual model</b> of why international classrooms lower inclusion & psychological safety \u2014 via cultural misunderstandings \u2014 and whether the diversity approach buffers it. \u201CFix the system, not the student.\u201D'},
+{t:'De Leersnyder 2022',q:'Sense of inclusion',a:'Feeling you <b>belong</b> AND can be your <b>authentic self</b> in a setting.'},
+{t:'De Leersnyder 2022',q:'Psychological safety',a:'Feeling safe to take <b>interpersonal risks</b> (speak up, ask for help) without fear of looking incompetent (Kahn; Edmondson).'},
+{t:'De Leersnyder 2022',q:'Cultural misunderstandings',a:'Friction in study- and social interactions from differing cultural assumptions \u2014 the proposed <b>mechanism</b> behind the costs.'},
+{t:'De Leersnyder 2022',q:'Multicultural approach',a:'A diversity climate that <b>acknowledges and values</b> cultural differences as a resource; predicted to <b>buffer</b> misunderstandings.'},
+{t:'De Leersnyder 2022',q:'Colourblind approach',a:'A diversity climate that <b>ignores/downplays</b> cultural differences for \u201Cneutrality\u201D; predicted <b>not</b> to buffer. (Independent of multiculturalism, r \u2248 0.)'},
+{t:'De Leersnyder 2022',q:'Hypotheses (H1\u2013H4)',a:'H1 international \u2192 more misunderstandings; H2 they mediate lower inclusion & safety; H3 multicultural buffers (colourblind doesn\u2019t); H4 moderated mediation.'},
+{t:'De Leersnyder 2022',q:'Method',a:'Same Dutch psychology program as <b>mononational (Dutch, n=98)</b> vs <b>international (English, n=262)</b> \u2014 same content & lecturers; 360 freshmen; PROCESS macro.'},
+{t:'De Leersnyder 2022',q:'Main findings',a:'International \u2192 more misunderstandings (b\u2248.45) \u2192 lower inclusion (\u2212.15) & safety (\u2212.50). <b>Multiculturalism buffered</b> it (gap vanished); <b>colourblindness did not</b>.'},
+{t:'De Leersnyder 2022',q:'Educational implications',a:'Value students\u2019 backgrounds as <b>resources</b>; reconsider colourblindness; embody multiculturalism at every level (lecturers, students, comms, curriculum).'},
+{t:'De Leersnyder 2022',q:'Policy recommendations',a:'Build a <b>welcoming climate</b>; <b>train tutors</b> in non-stereotyping multiculturalism; allocate resources; align a consistent multicultural message across institutional layers.'},
+{t:'Hofhuis 2024',q:'Aim of Hofhuis et al. (2024)',a:'A 3-wave longitudinal study of how <b>multicultural personality</b> develops over a year of international study, how it relates to outcomes, and <b>who benefits</b>.'},
+{t:'Hofhuis 2024',q:'The MPQ five traits',a:'<b>Cultural Empathy, Openmindedness, Social Initiative, Emotional Stability, Flexibility</b> \u2014 predict intercultural effectiveness better than the Big Five.'},
+{t:'Hofhuis 2024',q:'Maturity-stability principle',a:'People already <b>high</b> on a trait change less; those who start <b>lower</b> have more room to grow.'},
+{t:'Hofhuis 2024',q:'RQ1 \u2014 development',a:'Little average change but real individual growth, mostly in <b>semester 1</b>; large early change \u2192 smaller later change (<b>ceiling effects</b>).'},
+{t:'Hofhuis 2024',q:'RQ2 \u2014 stress & grades',a:'<b>Emotional Stability</b> buffers early stress; <b>Cultural Empathy + Social Initiative</b> predict better GPA. <b>No</b> trait predicts life satisfaction.'},
+{t:'Hofhuis 2024',q:'RQ3 \u2014 who benefits',a:'No main effects, but <b>local students with no prior international experience</b> grew most in Openmindedness & Social Initiative \u2014 they \u201Ccatch up.\u201D'},
+{t:'Hofhuis 2024',q:'Design & sample',a:'3 waves (Oct/Feb/June); n=425; English-language bachelor in NL; 71 nationalities; 198 local vs 227 international; latent difference scores + FIML.'},
+{t:'Hofhuis 2024',q:'Limitations',a:'Self-report; only two broad groups (no specific nationalities); attrition (FIML); ceiling effects; one-year window; correlational.'},
+{t:'Hofhuis 2024',q:'Conclusion',a:'Multicultural personality is dynamic and the international classroom can grow it \u2014 especially for locals who never lived abroad. Invest in <b>internationalization at home</b>.'},
+{t:'Hofhuis 2024',q:'Internationalization at home',a:'Building intercultural competence through a diverse on-campus classroom, without students having to study abroad.'}
+];
+
+/* ===================== MCQ ===================== */
+const mcqs=[
+{q:'Zhou et al. argue the field moved from viewing culture shock as \u2026',o:['a learning experience to an illness','an illness (clinical model) to a learning experience','a myth to a real phenomenon','a group process to an individual one'],c:1,e:'Early models were clinical (the sojourner as a patient); contemporary models treat the sojourner as an active learner acquiring skills.'},
+{q:'In the ABC framework, culture learning theory corresponds to which component?',o:['Affect','Behaviour','Cognition','Conation'],c:1,e:'Culture learning = Behaviour: interaction is a learned skill; the intervention is social-skills training. Stress & coping = Affect; social identification = Cognition.'},
+{q:'Which contemporary theory is most concerned with identity and in-group/out-group perceptions?',o:['Culture learning','Stress and coping','Social identification','Grief and bereavement'],c:2,e:'Social identification theory (acculturation + Tajfel\u2019s social identity theory) is the cognitive strand, focused on identity and inter-group perception.'},
+{q:'In Bochner\u2019s model, which friendship network best predicts academic and social adjustment?',o:['Monocultural (co-nationals)','Bicultural (host nationals)','Multicultural (other internationals)','None of them'],c:1,e:'The bicultural (host-national) network is the route to academically and socially relevant skills, predicting better adjustment.'},
+{q:'\u201CCulture synergy\u201D (Cortazzi & Jin) refers to \u2026',o:['students fully assimilating to host ways','mutual, reciprocal adaptation by hosts and sojourners','avoiding all cultural contact','teachers ignoring cultural differences'],c:1,e:'Culture synergy asks both host teachers and sojourning students to adapt to and understand each other, rather than one-sided assimilation.'},
+{q:'A cognitive risk Zhou highlights is that increased intergroup contact can sometimes \u2026',o:['eliminate all stereotypes','sharpen negative stereotypes','remove cultural distance','guarantee friendship'],c:1,e:'Contact theory only works under certain conditions; some studies show contact can worsen negative stereotypes, not just reduce them.'},
+{q:'De Leersnyder et al. propose that the psychological costs of international classrooms are explained by \u2026',o:['students\u2019 low intelligence','cultural misunderstandings','colourblind students','small class sizes'],c:1,e:'Cultural misunderstandings are the proposed mechanism linking international classrooms to lower inclusion and psychological safety.'},
+{q:'\u201CPsychological safety\u201D in this study means \u2026',o:['physical safety on campus','feeling safe to take interpersonal risks like asking for help','having health insurance','feeling academically superior'],c:1,e:'Psychological safety (Kahn; Edmondson) is feeling able to speak up or ask for help without fear of looking incompetent \u2014 vital for learning.'},
+{q:'In De Leersnyder et al., a perceived multicultural approach \u2026',o:['increased cultural misunderstandings','buffered (removed) the international-classroom penalty','had no effect','was the same as colourblindness'],c:1,e:'When students perceived a multicultural approach, the gap in misunderstandings vanished and the negative chain of effects was broken.'},
+{q:'What did the colourblind approach do in De Leersnyder et al.\u2019s analyses?',o:['It buffered misunderstandings strongly','It did NOT moderate \u2014 the costs remained','It increased inclusion','It reversed the effect'],c:1,e:'Colourblindness did not moderate the link; the misunderstandings and their negative effects remained fully in place.'},
+{q:'A key design strength of De Leersnyder et al. was that the two classroom types \u2026',o:['used different teachers and content','shared the same content, structure and even lecturers','were in different countries','were measured years apart'],c:1,e:'Mononational and international variants of the SAME program (same content/lecturers) isolate the effect of the classroom\u2019s international make-up.'},
+{q:'The multicultural and colourblind approaches were found to be \u2026',o:['perfect opposites','essentially independent (r \u2248 0)','identical','impossible to measure'],c:1,e:'Their correlation was near zero \u2014 they are independent dimensions, not two ends of one scale.'},
+{q:'The MPQ measures multicultural personality. Which set lists its five traits?',o:['Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism','Cultural Empathy, Openmindedness, Social Initiative, Emotional Stability, Flexibility','Empathy, Intelligence, Memory, Motivation, Mood','Honesty, Humility, Patience, Drive, Calm'],c:1,e:'The Big Five (OCEAN) is the general model; the MPQ\u2019s domain-specific five are CE, OP, SI, ES, FX \u2014 better predictors of intercultural effectiveness.'},
+{q:'In Hofhuis et al., which MPQ trait acted as a buffer against stress early in the year?',o:['Flexibility','Emotional Stability','Cultural Empathy','Social Initiative'],c:1,e:'Emotional Stability buffered the rise in stress in semester 1 (later, Cultural Empathy also helped resist rising stress).'},
+{q:'Which MPQ traits positively predicted academic performance (GPA)?',o:['Flexibility and Openmindedness','Cultural Empathy and Social Initiative','Emotional Stability and Flexibility','None of them'],c:1,e:'Students high on (or increasing in) Cultural Empathy and Social Initiative earned better grades; no MPQ trait predicted life satisfaction.'},
+{q:'The headline RQ3 finding of Hofhuis et al. was that the international classroom benefits \u2026',o:['international students the most','local students with no prior international experience the most','only students who had already lived abroad','no one measurably'],c:1,e:'There were no main effects, but local students without prior international experience grew most in Openmindedness and Social Initiative \u2014 they \u201Ccatch up,\u201D supporting internationalization at home.'},
+{q:'The \u201Cmaturity-stability principle\u201D plus ceiling effects explain why \u2026',o:['everyone changed equally','students who started high changed little while low starters grew, mostly in semester 1','no change ever occurs','international students changed most'],c:1,e:'Those already high have less room to grow; large semester-1 change was followed by smaller semester-2 change \u2014 evidence of ceiling effects.'}
+];
+
+/* ===================== APP LOGIC ===================== */
+var state={lesson:0,filter:'All',cardOrder:cards.map(function(_,i){return i;}),score:0,answered:0};
+document.querySelectorAll('#nav button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view);});});
+function show(v){
+  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('active',b.dataset.view===v);});
+  document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('active',s.id===v);});
+  document.querySelector('.main').scrollTop=0;
+}
+function renderOverview(){
+  var groups=['Zhou et al. 2008','De Leersnyder 2022','Hofhuis 2024'];
+  var labels={'Zhou et al. 2008':'Zhou et al. (2008) \u2014 Theoretical Models of Culture Shock','De Leersnyder 2022':'De Leersnyder et al. (2022) \u2014 Diversity Approaches in International Classrooms','Hofhuis 2024':'Hofhuis et al. (2024) \u2014 Multicultural Personality Development'};
+  var h='<div class="eyebrow">Theme 3 \u00B7 Living &amp; Learning in a Multicultural World (Part 2)</div>'+
+    '<h1 class="title">The International Classroom</h1>'+
+    '<p class="lead">Sixteen whiteboard-style lessons across three readings \u2014 the theory of culture shock, the diversity climate of the classroom, and how intercultural competence grows. Click any card to open its diagram.</p><hr class="rule">';
+  groups.forEach(function(gp){
+    h+='<div class="sec-label">'+labels[gp]+'</div><div class="grid">';
+    lessons.forEach(function(L,i){ if(L.topic!==gp) return;
+      h+='<div class="ocard" data-i="'+i+'"><span class="chip">'+L.topic+'</span>'+
+         '<div class="nimg">'+L.svg+'</div><div class="nnum">Lesson '+L.num+'</div>'+
+         '<h3>'+L.title+'</h3><p>'+L.bullets[0][1].replace(/<[^>]+>/g,'')+'</p></div>';
+    });
+    h+='</div>';
+  });
+  document.getElementById('overview').innerHTML=h;
+  document.querySelectorAll('.ocard').forEach(function(c){c.addEventListener('click',function(){state.lesson=+c.dataset.i;renderLesson();show('lessons');});});
+}
+function renderLesson(){
+  var L=lessons[state.lesson];
+  var chips='<div class="chips">'+lessons.map(function(x,i){return '<button class="lchip'+(i===state.lesson?' active':'')+'" data-i="'+i+'">'+x.num+'. '+x.title+'</button>';}).join('')+'</div>';
+  var bl=L.bullets.map(function(b){return '<li><span class="dot">'+b[0]+'</span><span>'+b[1]+'</span></li>';}).join('');
+  var h='<div class="eyebrow">'+L.topic+'</div>'+
+    '<div class="lesson-top"><div><h1 class="title" style="font-size:33px">'+L.title+'</h1><div class="lesson-counter">Lesson '+L.num+' of '+lessons.length+'</div></div>'+
+    '<div class="navbtns"><button id="prevL"'+(state.lesson===0?' disabled':'')+'>\u2190 Prev</button><button id="nextL"'+(state.lesson===lessons.length-1?' disabled':'')+'>Next \u2192</button></div></div>'+
+    chips+
+    '<div class="stage"><div class="diagram-wrap"><div class="dtitle">\u270E Whiteboard</div>'+L.svg+'</div>'+
+    '<div class="side"><div class="bullets"><h4>Key points</h4><ul>'+bl+'</ul></div>'+
+    '<div class="hook"><div class="ht">\u2726 Memory hook</div><p>'+L.hook+'</p></div></div></div>';
+  document.getElementById('lessons').innerHTML=h;
+  var p=document.getElementById('prevL'),n=document.getElementById('nextL');
+  if(p)p.onclick=function(){if(state.lesson>0){state.lesson--;renderLesson();}};
+  if(n)n.onclick=function(){if(state.lesson<lessons.length-1){state.lesson++;renderLesson();}};
+  document.querySelectorAll('.lchip').forEach(function(c){c.addEventListener('click',function(){state.lesson=+c.dataset.i;renderLesson();});});
+  var active=document.querySelector('.lchip.active'); if(active&&active.scrollIntoView)active.scrollIntoView({inline:'center',block:'nearest'});
+}
+function renderFlash(){
+  var topics=['All','Zhou et al. 2008','De Leersnyder 2022','Hofhuis 2024'];
+  var shown=state.cardOrder.filter(function(i){return state.filter==='All'||cards[i].t===state.filter;});
+  var h='<div class="eyebrow">Active recall</div><h1 class="title">Flashcards</h1>'+
+    '<p class="lead">Click a card to flip. Filter by source, shuffle for a fresh order, or reset.</p><hr class="rule">'+
+    '<div class="fc-bar"><div class="filters">'+topics.map(function(t){return '<button class="'+(state.filter===t?'active':'')+'" data-f="'+t+'">'+t+'</button>';}).join('')+
+    '</div><div class="tools"><button id="shuf">\u21BB Shuffle</button><button id="reset" class="ghost">Reset</button></div></div>'+
+    '<div class="fc-count">'+shown.length+' cards</div><div class="fc-grid">'+
+    shown.map(function(i){var c=cards[i];return '<div class="flip" data-id="'+i+'"><div class="flip-in">'+
+      '<div class="face front"><div class="ftag">'+c.t+'</div><div class="q">'+c.q+'</div><div class="hint">tap to flip</div></div>'+
+      '<div class="face back"><div class="ftag">Answer</div><div class="a">'+c.a+'</div></div></div></div>';}).join('')+'</div>';
+  document.getElementById('flashcards').innerHTML=h;
+  document.querySelectorAll('.flip').forEach(function(f){f.addEventListener('click',function(){f.classList.toggle('flipped');});});
+  document.querySelectorAll('.fc-bar .filters button').forEach(function(b){b.addEventListener('click',function(){state.filter=b.dataset.f;renderFlash();});});
+  document.getElementById('shuf').onclick=function(){for(var a=state.cardOrder,k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var tmp=a[k];a[k]=a[j];a[j]=tmp;}renderFlash();};
+  document.getElementById('reset').onclick=function(){state.cardOrder=cards.map(function(_,i){return i;});state.filter='All';renderFlash();};
+}
+function renderMCQ(){
+  var h='<div class="eyebrow">Exam practice</div><h1 class="title">Multiple-Choice Questions</h1>'+
+    '<p class="lead">Pick an answer for instant feedback and an explanation. '+mcqs.length+' exam-style items.</p><hr class="rule">'+
+    '<div class="mcq-head"><div class="score">Score <b id="sc">0</b> / '+mcqs.length+'</div><div class="tools"><button id="mreset">Reset quiz</button></div></div>';
+  mcqs.forEach(function(m,qi){
+    h+='<div class="q-card" data-q="'+qi+'"><div class="qh"><span class="qn">'+(qi+1)+'</span><span class="qt">'+m.q+'</span></div><div class="opts">';
+    m.o.forEach(function(opt,oi){h+='<div class="opt" data-o="'+oi+'"><span class="ol">'+String.fromCharCode(65+oi)+'</span><span>'+opt+'</span></div>';});
+    h+='</div><div class="explain"><span class="verdict"></span> <span class="etext">'+m.e+'</span></div></div>';
+  });
+  document.getElementById('mcq').innerHTML=h;
+  state.score=0;state.answered=0;
+  document.querySelectorAll('.q-card').forEach(function(card){
+    var qi=+card.dataset.q,done=false;
+    card.querySelectorAll('.opt').forEach(function(opt){
+      opt.addEventListener('click',function(){
+        if(done)return;done=true;
+        var oi=+opt.dataset.o,correct=mcqs[qi].c;
+        card.querySelectorAll('.opt').forEach(function(o){o.classList.add('locked');var k=+o.dataset.o;if(k===correct)o.classList.add('correct');});
+        var ex=card.querySelector('.explain'),vd=card.querySelector('.verdict');
+        if(oi===correct){state.score++;vd.textContent='Correct.';vd.className='verdict ok';}
+        else{opt.classList.add('wrong');vd.textContent='Not quite.';vd.className='verdict no';}
+        ex.classList.add('show');document.getElementById('sc').textContent=state.score;
+      });
+    });
+  });
+  document.getElementById('mreset').onclick=function(){renderMCQ();};
+}
+renderOverview();renderLesson();renderFlash();renderMCQ();
+</script>
